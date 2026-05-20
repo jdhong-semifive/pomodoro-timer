@@ -179,7 +179,7 @@ def run_session():
             completed_cycles += 1
 
     # Summary
-    duration = (datetime.datetime.now() - session_start).seconds
+    duration = int((datetime.datetime.now() - session_start).total_seconds())
     print(f"\n  {BOLD}{'─'*50}{RESET}")
     print(f"  {BOLD}Session Summary{RESET}")
     print(f"  Completed cycles : {CYAN}{completed_cycles}{RESET}")
@@ -209,15 +209,13 @@ def show_stats():
     print(f"  {'Date':<12} {'Start':<7} {'Cycles':>7} {'Focus':>10}")
     print(f"  {'─'*40}")
 
-    total_cycles = 0
-    total_focus  = 0.0
+    all_cycles = sum(s["cycles"] for s in sessions)
+    all_focus  = sum(s["focus_min"] for s in sessions)
     for s in sessions[-20:]:  # show last 20
         print(f"  {s['date']:<12} {s['start']:<7} {s['cycles']:>7} {s['focus_min']:>9.1f}m")
-        total_cycles += s["cycles"]
-        total_focus  += s["focus_min"]
 
     print(f"  {'─'*40}")
-    print(f"  {BOLD}Total  {' '*17} {total_cycles:>7} {total_focus:>9.1f}m{RESET}")
+    print(f"  {BOLD}Total  {' '*17} {all_cycles:>7} {all_focus:>9.1f}m{RESET}")
     print(f"\n  All-time: {len(sessions)} sessions recorded.\n")
 
 
